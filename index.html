@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Kennedy Cyril | Full-Stack Software Engineer</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('kc-theme');
+          const systemDark = matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light');
+        } catch (_) {}
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f2f1ee;
+        --card: #fbfaf8;
+        --surface: #f0efec;
+        --text: #242522;
+        --muted: #656661;
+        --border: #dcdad5;
+        --border-strong: #c8c6c0;
+        --accent: #345b50;
+        --accent-soft: #e5eeeb;
+        --shadow: 0 22px 60px rgba(41, 40, 35, 0.09), 0 3px 12px rgba(41, 40, 35, 0.04);
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --page: #1c1d1b;
+        --card: #262724;
+        --surface: #30312e;
+        --text: #efeee9;
+        --muted: #aaa9a2;
+        --border: #41423e;
+        --border-strong: #555650;
+        --accent: #a8c9be;
+        --accent-soft: #30423d;
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.24), 0 3px 12px rgba(0, 0, 0, 0.14);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { min-width: 320px; background: var(--page); transition: background-color 180ms ease; }
+
+      body {
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: auto;
+        min-height: 100svh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: clamp(1rem, 5vw, 3rem);
+        color: var(--text);
+        background: var(--page);
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      body::before,
+      body::after {
+        position: fixed;
+        z-index: 0;
+        display: block;
+        border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      body::before {
+        width: min(42vw, 34rem);
+        aspect-ratio: 1;
+        top: -18%;
+        left: -10%;
+        box-shadow: 0 0 0 2.5rem color-mix(in srgb, var(--accent) 4%, transparent), 0 0 0 6rem color-mix(in srgb, var(--accent) 2%, transparent);
+        animation: drift 16s ease-in-out infinite alternate;
+      }
+
+      body::after {
+        width: min(30vw, 22rem);
+        aspect-ratio: 1;
+        right: -7%;
+        bottom: -14%;
+        background: color-mix(in srgb, var(--accent) 4%, transparent);
+        animation: drift 20s ease-in-out -6s infinite alternate-reverse;
+      }
+
+      @keyframes drift { to { transform: translate(1.5rem, 1rem) rotate(8deg); } }
+
+      .profile-card {
+        position: relative;
+        overflow: hidden;
+        width: min(100%, 70rem);
+        min-height: min(44rem, calc(100svh - 2rem));
+        padding: clamp(1.5rem, 6vw, 2.5rem);
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      .profile-card::before,
+      .profile-card::after { position: absolute; z-index: 0; border: 1px solid color-mix(in srgb, var(--accent) 13%, transparent); border-radius: 50%; content: ""; pointer-events: none; }
+      .profile-card::before { width: min(32rem, 70vw); aspect-ratio: 1; top: -22rem; left: -10rem; box-shadow: 0 0 0 2.5rem color-mix(in srgb, var(--accent) 3%, transparent), 0 0 0 5.5rem color-mix(in srgb, var(--accent) 2%, transparent); }
+      .profile-card::after { width: min(20rem, 50vw); aspect-ratio: 1; right: -9rem; bottom: -12rem; background: color-mix(in srgb, var(--accent) 3%, transparent); }
+
+      main { position: relative; z-index: 1; width: 100%; }
+
+      .theme-toggle {
+        position: absolute;
+        top: 1.1rem;
+        right: 1.1rem;
+        display: grid;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .theme-toggle:hover { color: var(--text); background: var(--surface); border-color: var(--border-strong); transform: translateY(-1px); }
+      .theme-toggle:active { transform: translateY(0); }
+      .theme-toggle svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .theme-toggle .moon { display: none; fill: currentColor; stroke: none; }
+      [data-theme="dark"] .theme-toggle .sun { display: none; }
+      [data-theme="dark"] .theme-toggle .moon { display: block; }
+
+      .identity { padding-right: 3rem; }
+
+      .eyebrow { display: inline-flex; align-items: center; margin: 0 0 .75rem; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+      .avatar {
+        display: grid;
+        width: clamp(3.7rem, 16vw, 4.5rem);
+        aspect-ratio: 1;
+        margin-bottom: clamp(1.25rem, 5vw, 1.75rem);
+        place-items: center;
+        border: 1px solid var(--border-strong);
+        border-radius: 1.05rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: clamp(1.05rem, 4vw, 1.3rem);
+        font-weight: 700;
+        letter-spacing: .08em;
+      }
+
+      h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.15rem); letter-spacing: -.045em; line-height: 1.1; }
+      .role { margin: .65rem 0 0; color: var(--muted); font-size: clamp(1rem, 3vw, 1.05rem); }
+
+      .skills { display: flex; flex-wrap: wrap; gap: .55rem; margin: clamp(1.5rem, 6vw, 2rem) 0 clamp(1.75rem, 7vw, 2.35rem); padding: 0; list-style: none; }
+      .skill { padding: .42rem .72rem; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: .82rem; font-weight: 600; letter-spacing: .01em; transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 160ms ease; }
+      .skill:hover { color: var(--text); border-color: var(--border-strong); background: var(--accent-soft); transform: translateY(-1px); }
+
+      .skills-heading { width: 100%; margin-bottom: .25rem; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+      nav { border-top: 1px solid var(--border); padding-top: 1rem; }
+      .links { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+      .links a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .45rem; padding: .45rem .1rem; color: var(--muted); font-size: .9rem; text-decoration: none; transition: color 160ms ease, transform 160ms ease; }
+      .links a:hover { transform: translateY(-1px); }
+      .links a:hover { color: var(--text); }
+      .links svg { width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+      .card-footer { grid-column: 1 / -1; margin-top: clamp(2rem, 6vw, 3.5rem); border-top: 1px solid var(--border); padding-top: 1rem; }
+      .footer-prompt { position: relative; isolation: isolate; display: flex; width: 100%; min-height: 4rem; align-items: center; justify-content: space-between; gap: 1rem; overflow: hidden; padding: .85rem 1rem .85rem 1.15rem; border: 1px solid var(--border); border-radius: .9rem; color: var(--text); background: var(--surface); text-align: left; cursor: default; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+      .footer-prompt::before,
+      .footer-prompt::after { position: absolute; z-index: -1; width: 3.5rem; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 50%; content: ""; opacity: 0; transform: translateY(.75rem) scale(.7); transition: opacity 180ms ease, transform 220ms ease; }
+      .footer-prompt::before { right: 3.7rem; bottom: -1.8rem; }
+      .footer-prompt::after { right: 1rem; top: -2rem; width: 2.5rem; }
+      .footer-prompt:hover { border-color: var(--border-strong); background: var(--accent-soft); transform: translateY(-2px); box-shadow: 0 .7rem 1.8rem color-mix(in srgb, var(--text) 7%, transparent); }
+      .footer-prompt:hover::before,
+      .footer-prompt:hover::after { opacity: 1; transform: translateY(0) scale(1); }
+      .footer-copy { display: grid; gap: .15rem; }
+      .footer-label { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .footer-title { font-size: .96rem; font-weight: 650; }
+      .footer-arrow { display: grid; flex: 0 0 2.25rem; width: 2.25rem; height: 2.25rem; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--accent); background: var(--card); transition: transform 180ms ease; }
+      .footer-prompt:hover .footer-arrow { transform: rotate(12deg); }
+      .footer-arrow svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+      @media (min-width: 720px) {
+        .profile-card { display: grid; grid-template-columns: minmax(16rem, .82fr) 1.18fr; column-gap: clamp(3rem, 8vw, 8rem); align-content: center; padding: clamp(2.5rem, 7vw, 5.5rem); }
+        .identity { grid-column: 1; grid-row: 1 / span 2; align-self: center; padding-right: 0; }
+        .skills { grid-column: 2; grid-row: 1; align-self: end; margin-top: 0; }
+        nav { grid-column: 2; grid-row: 2; }
+      }
+
+      @media (max-width: 719px) {
+        body { padding: clamp(.75rem, 3vw, 1.25rem); place-items: start center; }
+        .profile-card { min-height: calc(100svh - clamp(1.5rem, 6vw, 2.5rem)); padding: clamp(4.75rem, 14vw, 6rem) clamp(1.15rem, 6vw, 2rem) clamp(1.15rem, 6vw, 2rem); border-radius: 1rem; }
+        .profile-card::before { width: 24rem; top: -16rem; left: -12rem; }
+        .profile-card::after { width: 15rem; right: -8rem; bottom: -8rem; }
+        .identity { padding-right: 0; }
+        .avatar { margin-bottom: 1.25rem; }
+        .skills { gap: .5rem; margin-top: 2rem; margin-bottom: 2rem; }
+        .skill { padding: .4rem .65rem; }
+        nav { padding-top: .8rem; }
+        .links { gap: .45rem .9rem; }
+        .card-footer { margin-top: 1.5rem; padding-top: .8rem; }
+        .footer-prompt { min-height: 3.75rem; padding: .75rem .8rem .75rem 1rem; }
+        .footer-title { font-size: .9rem; }
+      }
+
+      @media (max-width: 380px) {
+        body { padding: .6rem; }
+        .profile-card { min-height: calc(100svh - 1.2rem); padding-right: 1rem; padding-left: 1rem; }
+        .links { gap: .65rem .95rem; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="profile-card" aria-labelledby="profile-name">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 1 1 8.8 4a7 7 0 0 0 11.2 11.2Z"/></svg>
+        </button>
+
+        <header class="identity">
+          <div class="avatar" aria-label="Kennedy Cyril initials">KC</div>
+          <p class="eyebrow">Profile snapshot</p>
+          <h1 id="profile-name">Kennedy Cyril</h1>
+          <p class="role">Full-Stack Software Engineer</p>
+        </header>
+
+        <ul class="skills" aria-label="Technical skills">
+          <li class="skills-heading">Tools I work with</li>
+          <li class="skill">TypeScript</li>
+          <li class="skill">Next.js</li>
+          <li class="skill">Node.js</li>
+          <li class="skill">React</li>
+          <li class="skill">PostgreSQL</li>
+          <li class="skill">GraphQL</li>
+          <li class="skill">Docker</li>
+          <li class="skill">AWS</li>
+        </ul>
+
+        <nav aria-label="Profile links">
+          <ul class="links">
+            <li><a href="https://kennedycyril.site" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>Portfolio</span></a></li>
+            <li><a href="https://github.com/CyrilKennedy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-3.4c.04-1-.4-1.75-1-2.1 3.3-.37 6.75-1.62 6.75-7.25a5.7 5.7 0 0 0-1.52-3.95A5.3 5.3 0 0 0 19.1 1.4S17.85 1 15 2.95a13.2 13.2 0 0 0-6 0C6.15 1 4.9 1.4 4.9 1.4a5.3 5.3 0 0 0-.13 3.9 5.7 5.7 0 0 0-1.52 3.95c0 5.6 3.45 6.88 6.73 7.25-.6.35-1 1.05-1 2.1V22"/></svg><span>GitHub</span></a></li>
+            <li><a href="mailto:kennedycyrilchimankpam@gmail.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a></li>
+          </ul>
+        </nav>
+
+        <footer class="card-footer">
+          <div class="footer-prompt" role="presentation">
+            <span class="footer-copy">
+              <span class="footer-label">Engineering approach</span>
+              <span class="footer-title">Clear thinking, useful software.</span>
+            </span>
+            <span class="footer-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('.theme-toggle');
+        const setTheme = (theme, persist = true) => {
+          root.dataset.theme = theme;
+          toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+          toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+          if (persist) {
+            try { localStorage.setItem('kc-theme', theme); } catch (_) {}
+          }
+        };
+        setTheme(root.dataset.theme || 'light', false);
+        toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      })();
+    </script>
+  </body>
+</html>
